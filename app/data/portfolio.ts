@@ -1,3 +1,8 @@
+import myLifePlanningImage from "~/images/my-life-planning-platform.avif";
+import noCodeToolsImage from "~/images/no-code-tools.avif";
+import easyCryptoImage from "~/images/easy-crypto.avif";
+import eamhImage from "~/images/eamh.avif";
+
 export const profile = {
   name: "Nurzatilimani binti Muhamad Ahwan",
   nickname: "Zatil Imani",
@@ -203,7 +208,7 @@ export const industrialProjects = [
       "PostgreSQL",
       "Azure",
     ],
-    image: "../../app/images/my-life-planning-platform.avif",
+    image: myLifePlanningImage,
   },
   {
     name: "Datablender — JDE Peet's",
@@ -243,7 +248,7 @@ export const industrialProjects = [
       "Redis",
       "AWS",
     ],
-    image: "../../app/images/no-code-tools.avif",
+    image: noCodeToolsImage,
   },
   {
     name: "Cryptocurrency Trading Platform",
@@ -260,7 +265,7 @@ export const industrialProjects = [
       "REST APIs",
       "SOAP",
     ],
-    image: "../../app/images/easy-crypto.avif",
+    image: easyCryptoImage,
   },
   {
     name: "Zero Waste Effective Management System",
@@ -284,7 +289,7 @@ export const industrialProjects = [
     description:
       "A government web application developed for the Department of Veterinary Services to support animal feed regulatory processes.",
     technologies: ["Yii2", "PHP", "JavaScript", "HTML5", "Bootstrap", "MySQL"],
-    image: "../../app/images/eamh.avif",
+    image: eamhImage,
   },
   {
     name: "dataPetrol",

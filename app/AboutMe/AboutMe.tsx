@@ -1,6 +1,7 @@
 import { profile } from "~/data/portfolio";
 import { ArrowUpRight } from "lucide-react";
 import { NavButton } from "~/components/Navbutton";
+import profileImage from "~/images/profile.avif";
 
 export function AboutMe() {
   return (
@@ -9,7 +10,7 @@ export function AboutMe() {
         <div className="absolute -right-3 -top-3 h-full w-full rounded-2xl" />
         <div className="relative aspect-[4/5] mt-8 overflow-hidden rounded-2xl bg-slate-100">
           <img
-            src="../../app/images/profile.avif"
+            src={profileImage}
             alt={`${profile.name} portrait`}
             className="h-full w-full object-cover"
             fetchPriority="high"
