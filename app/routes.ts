@@ -1,7 +1,7 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 export default [
-  index("routes/home.tsx"),
-  route("portfolio", "routes/portfolio.tsx"),
-  route("personal-and-research", "routes/personal.tsx"),
+  index("routes/Home.tsx"),
+  route("portfolio", "routes/Portfolio.tsx"),
+  route("personal-and-research", "routes/Personal.tsx"),
 ] satisfies RouteConfig;
