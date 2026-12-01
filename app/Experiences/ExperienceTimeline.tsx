@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { experiences } from "~/data/portfolio";
 
 export default function ExperienceTimeline() {
@@ -16,11 +16,11 @@ export default function ExperienceTimeline() {
   return (
     <div className="relative ml-2 border-l border-slate-200">
       {experiences.map((item) => {
-        const isExpanded = expandedItems.includes(item.company);
+        const isExpanded = expandedItems.includes(item.id);
 
         return (
-          <article key={item.company} className="relative pb-12 pl-8 last:pb-0">
-            <span className="absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-white" />
+          <article key={item.company} className="relative pl-8 last:pb-0">
+            <span className="absolute -left-1.75 top-1 h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-white" />
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
@@ -41,7 +41,7 @@ export default function ExperienceTimeline() {
             {(item.highlights.length > 0 || item.technologies.length > 0) && (
               <button
                 type="button"
-                onClick={() => toggleExperience(item.company)}
+                onClick={() => toggleExperience(item.id)}
                 aria-expanded={isExpanded}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
               >

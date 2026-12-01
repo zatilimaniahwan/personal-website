@@ -18,6 +18,7 @@ export const profile = {
 
 export const experiences = [
   {
+    id: "1",
     company: "JUST BI SDN BHD (EPAM SYSTEMS)",
     role: "Software Engineer",
     period: "Dec 2024 — Present",
@@ -49,6 +50,7 @@ export const experiences = [
     ],
   },
   {
+    id: "2",
     company: "MMOB",
     role: "Software Engineer",
     period: "Aug 2021 — Aug 2024",
@@ -83,6 +85,7 @@ export const experiences = [
     ],
   },
   {
+    id: "3",
     company: "EASY CRYPTO",
     role: "Full Stack Developer",
     period: "Jun 2020 — Aug 2021",
@@ -109,6 +112,7 @@ export const experiences = [
     ],
   },
   {
+    id: "4",
     company: "MYXLAB, UNIVERSITI KEBANGSAAN MALAYSIA",
     role: "Research Assistant Intern",
     period: "Aug 2019 — Jan 2020",
@@ -130,6 +134,7 @@ export const experiences = [
     ],
   },
   {
+    id: "5",
     company: "SE INFINITY SDN BHD",
     role: "Programmer",
     period: "Jun 2016 — Aug 2017",
@@ -144,6 +149,7 @@ export const experiences = [
     technologies: ["Yii2", "JavaScript", "HTML5", "Bootstrap", "MySQL", "PHP"],
   },
   {
+    id: "6",
     company: "SE INFINITY SDN BHD",
     role: "Programmer Intern",
     period: "Jan 2016 — Jun 2016",
