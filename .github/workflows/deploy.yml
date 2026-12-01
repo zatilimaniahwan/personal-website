@@ -32,6 +32,7 @@ jobs:
 
       - name: Check build environment
         run: |
+          echo "=== Build Environment ==="
           echo "Node version: $(node --version)"
           echo "NPM version: $(npm --version)"
           echo "Branch: $GITHUB_REF_NAME"
@@ -39,17 +40,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Diagnose React Router CLI
+      - name: Diagnose React Router build
         shell: bash
         run: |
           set +e
 
-          echo "=== React Router CLI ==="
-          npx react-router build --help
+          echo "=== Running React Router build ==="
 
-          echo "=== Running build with debug logging ==="
           DEBUG=react-router:* \
-          npx react-router build --verbose > build.log 2>&1
+          npx react-router build > build.log 2>&1
 
           BUILD_EXIT_CODE=$?
 
@@ -62,7 +61,10 @@ jobs:
           echo "=== Generated files ==="
           find build -maxdepth 3 -type f | sort || true
 
-          exit "$BUILD_EXIT_CODE"
+          if [ "$BUILD_EXIT_CODE" -ne 0 ]; then
+            echo "::error::React Router build failed"
+            exit "$BUILD_EXIT_CODE"
+          fi
 
       - name: Upload build diagnostic log
         if: always()
@@ -75,10 +77,10 @@ jobs:
       - name: Inspect build output
         if: success()
         run: |
-          echo "Build directory:"
+          echo "=== Build directory ==="
           ls -lah build/
 
-          echo "Client directory:"
+          echo "=== Client directory ==="
           ls -lah build/client/
 
       - name: Verify build output
@@ -87,6 +89,8 @@ jobs:
             echo "::error::build/client/index.html not found"
             exit 1
           fi
+
+          echo "SPA entry point found."
 
       - name: Create SPA fallback
         run: cp build/client/index.html build/client/404.html
