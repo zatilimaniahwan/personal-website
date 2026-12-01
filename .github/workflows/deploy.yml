@@ -39,25 +39,30 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build React Router application
+      - name: Diagnose React Router CLI
         shell: bash
         run: |
           set +e
 
-          npm run build > build.log 2>&1
+          echo "=== React Router CLI ==="
+          npx react-router build --help
+
+          echo "=== Running build with debug logging ==="
+          DEBUG=react-router:* \
+          npx react-router build --verbose > build.log 2>&1
+
           BUILD_EXIT_CODE=$?
 
-          echo "=== Build output (last 120 lines) ==="
-          tail -n 120 build.log
+          echo "=== Full build log ==="
+          cat build.log
 
-          echo "====================================="
-          echo "React Router build exit code: $BUILD_EXIT_CODE"
-          echo "====================================="
+          echo "=== Build exit code ==="
+          echo "$BUILD_EXIT_CODE"
 
-          if [ "$BUILD_EXIT_CODE" -ne 0 ]; then
-            echo "::error::React Router build failed"
-            exit "$BUILD_EXIT_CODE"
-          fi
+          echo "=== Generated files ==="
+          find build -maxdepth 3 -type f | sort || true
+
+          exit "$BUILD_EXIT_CODE"
 
       - name: Upload build diagnostic log
         if: always()
