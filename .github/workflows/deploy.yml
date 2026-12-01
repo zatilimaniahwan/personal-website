@@ -33,14 +33,34 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build React Router application
+      - name: Diagnose React Router build
         shell: bash
         run: |
+          echo "=== Environment ==="
+          node --version
+          npm --version
+          npm ls @react-router/dev react-router vite
+
+          echo "=== Build with debug logging ==="
           set +e
+          DEBUG="vite:*,react-router:*" \
+          NODE_OPTIONS="--trace-uncaught --trace-exit" \
           npm run build 2>&1 | tee build.log
+
           BUILD_EXIT_CODE=${PIPESTATUS[0]}
 
+          echo "=== Build result ==="
           echo "React Router build exit code: $BUILD_EXIT_CODE"
+
+          echo "=== Client output ==="
+          ls -lah build/client/ || true
+
+          echo "=== HTML output ==="
+          if [ -f build/client/index.html ]; then
+            echo "index.html exists"
+          else
+            echo "index.html is missing"
+          fi
 
           exit "$BUILD_EXIT_CODE"
 
