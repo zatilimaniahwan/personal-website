@@ -11,21 +11,10 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { Navbar } from "~/components/Navbar";
 import Footer from "~/components/Footer";
+import type { ReactNode } from "react";
+import { PageLoader } from "~/components/PageLoader";
 
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
-];
-
-export function Layout({ children }: { children: React.ReactNode }) {
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
@@ -35,7 +24,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
         <title>Zatil Imani</title>
       </head>
-      <body className="min-h-screen ">
+      <body className="min-h-screen">
         <Navbar />
         {children}
         <ScrollRestoration />
@@ -47,7 +36,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      <PageLoader />
+      <Outlet />
+    </>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

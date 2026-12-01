@@ -1,5 +1,5 @@
 export const navItems = [
-  { label: "Home", path: "/" },
-  { label: "Portfolio", path: "/portfolio" },
-  { label: "Contact", path: "/contact" },
+  { label: "About Me", path: "/" },
+  { label: "Industrial Portfolio", path: "/portfolio" },
+  { label: "Personal Project & Research", path: "/personal-and-research" },
 ];

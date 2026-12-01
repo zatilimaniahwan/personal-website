@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { NavLink } from "react-router";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navItems } from "~/components/constant";
+import { NavButton } from "~/components/Navbutton";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -28,15 +29,7 @@ export function Navbar() {
       ))}
     </div>
   );
-  const desktopCTA = (
-    <NavLink
-      to="/contact"
-      className="hidden items-center gap-2 rounded-full border border-blue-600 px-5 py-2.5 text-sm font-semibold text-blue-600 transition-all duration-200 hover:bg-blue-600 hover:text-white md:inline-flex"
-    >
-      Get in touch
-      <ArrowUpRight size={16} />
-    </NavLink>
-  );
+
   const mobileNav = (
     <div
       id="mobile-navigation"
@@ -64,16 +57,6 @@ export function Navbar() {
     </div>
   );
 
-  const mobileCTA = (
-    <NavLink
-      to="/contact"
-      onClick={() => setIsOpen(false)}
-      className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
-    >
-      Get in touch
-      <ArrowUpRight size={16} />
-    </NavLink>
-  );
   const mobileMenu = (
     <button
       type="button"
@@ -90,18 +73,13 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-lg">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
         <NavLink to="/" className="flex items-center gap-2">
-          <span className="text-3xl font-extrabold tracking-tighter text-blue-600">
-            //
-          </span>
           <span className="text-lg font-bold tracking-tight text-slate-900">
             Zatil Imani
           </span>
         </NavLink>
         {desktopNav}
-        {desktopCTA}
         {mobileMenu}
         {isOpen && mobileNav}
-        {isOpen && mobileCTA}
       </nav>
     </header>
   );

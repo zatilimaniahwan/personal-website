@@ -1,8 +1,11 @@
-import { Link } from "react-router";
 import { ArrowUpRight, Mail, ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { NavButton } from "~/components/Navbutton";
 
 export default function Footer() {
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const footerCTABtn = (
     <div className="mb-16">
       <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600">
@@ -17,14 +20,13 @@ export default function Footer() {
         Have a project, an interesting idea, or an opportunity? I'd love to hear
         from you.
       </p>
-
-      <Link
-        to="/contact"
+      <NavButton
+        to="mailto:zatilimaniahwan@gmail.com"
+        label="Get in touch"
         className="mt-7 inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-1 hover:bg-blue-700"
       >
-        Get in touch
         <ArrowUpRight size={17} />
-      </Link>
+      </NavButton>
     </div>
   );
   const footerContent = (
@@ -91,7 +93,7 @@ export default function Footer() {
 
       <button
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={handleBackToTop}
         className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-blue-600"
       >
         Back to top
