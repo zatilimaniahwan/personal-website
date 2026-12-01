@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter()],
-  base: "/zatil-imani-ahwan-portfolio",
+  base: "/zatil-imani-ahwan-portfolio/",
   resolve: {
     tsconfigPaths: true,
   },
