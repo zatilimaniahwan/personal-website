@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { experiences } from "~/data/portfolio";
 
 export default function ExperienceTimeline() {
@@ -19,8 +19,8 @@ export default function ExperienceTimeline() {
         const isExpanded = expandedItems.includes(item.id);
 
         return (
-          <article key={item.company} className="relative pb-12 pl-8 last:pb-0">
-            <span className="absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-white" />
+          <article key={item.company} className="relative pl-8 last:pb-0">
+            <span className="absolute -left-1.75 top-1 h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-white" />
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
