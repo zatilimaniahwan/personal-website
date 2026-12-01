@@ -16,7 +16,7 @@ export default function ExperienceTimeline() {
   return (
     <div className="relative ml-2 border-l border-slate-200">
       {experiences.map((item) => {
-        const isExpanded = expandedItems.includes(item.company);
+        const isExpanded = expandedItems.includes(item.id);
 
         return (
           <article key={item.company} className="relative pb-12 pl-8 last:pb-0">
@@ -41,7 +41,7 @@ export default function ExperienceTimeline() {
             {(item.highlights.length > 0 || item.technologies.length > 0) && (
               <button
                 type="button"
-                onClick={() => toggleExperience(item.company)}
+                onClick={() => toggleExperience(item.id)}
                 aria-expanded={isExpanded}
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
               >
