@@ -43,26 +43,30 @@ jobs:
       - name: Diagnose React Router build
         shell: bash
         run: |
-          set +e
+          set -o pipefail
 
           echo "=== Running React Router build ==="
 
           DEBUG=react-router:* \
-          npx react-router build > build.log 2>&1
+          npx react-router build 2>&1 | tee build.log
 
-          BUILD_EXIT_CODE=$?
-
-          echo "=== Full build log ==="
-          cat build.log
+          BUILD_EXIT_CODE=${PIPESTATUS[0]}
 
           echo "=== Build exit code ==="
           echo "$BUILD_EXIT_CODE"
 
           echo "=== Generated files ==="
-          find build -maxdepth 3 -type f | sort || true
+          find build -maxdepth 4 -type f | sort || true
+
+          echo "=== Checking SPA entry point ==="
+          if [ -f build/client/index.html ]; then
+            echo "index.html exists"
+          else
+            echo "index.html is missing"
+          fi
 
           if [ "$BUILD_EXIT_CODE" -ne 0 ]; then
-            echo "::error::React Router build failed"
+            echo "::error::React Router build failed with exit code $BUILD_EXIT_CODE"
             exit "$BUILD_EXIT_CODE"
           fi
 
