@@ -35,6 +35,14 @@ jobs:
 
       - name: Build React Router application
         run: npm run build
+      - name: Inspect build output
+        run: |
+          echo "Build directory:"
+          ls -lah build/
+          echo "Client directory:"
+          ls -lah build/client/
+          echo "Checking index.html:"
+          test -f build/client/index.html
 
       - name: Verify build output
         run: |
