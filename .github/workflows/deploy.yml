@@ -1,4 +1,3 @@
-
 name: Deploy ZIA Portfolio
 
 on:
@@ -52,13 +51,17 @@ jobs:
 
           BUILD_EXIT_CODE=${PIPESTATUS[0]}
 
+          echo ""
           echo "=== Build exit code ==="
           echo "$BUILD_EXIT_CODE"
 
+          echo ""
           echo "=== Generated files ==="
           find build -maxdepth 4 -type f | sort || true
 
+          echo ""
           echo "=== Checking SPA entry point ==="
+
           if [ -f build/client/index.html ]; then
             echo "index.html exists"
           else
@@ -84,6 +87,7 @@ jobs:
           echo "=== Build directory ==="
           ls -lah build/
 
+          echo ""
           echo "=== Client directory ==="
           ls -lah build/client/
 
