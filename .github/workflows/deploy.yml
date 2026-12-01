@@ -34,13 +34,35 @@ jobs:
         run: npm ci
 
       - name: Build React Router application
-        run: npm run build
+        shell: bash
+        run: |
+          set +e
+          npm run build 2>&1 | tee build.log
+          BUILD_EXIT_CODE=${PIPESTATUS[0]}
+
+          echo "================================"
+          echo "React Router build exit code: $BUILD_EXIT_CODE"
+          echo "================================"
+
+          exit $BUILD_EXIT_CODE
+
+      - name: Upload build diagnostic log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-router-build-log
+          path: build.log
+          if-no-files-found: ignore
+
       - name: Inspect build output
+        if: success()
         run: |
           echo "Build directory:"
           ls -lah build/
+
           echo "Client directory:"
           ls -lah build/client/
+
           echo "Checking index.html:"
           test -f build/client/index.html
 
