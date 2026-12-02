@@ -332,17 +332,6 @@ export function IndustrialPortfolio() {
                           </p>
                         </div>
                         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:border-blue-200 hover:shadow-lg">
-                          {project.image && (
-                            <div className="aspect-[16/9] overflow-hidden bg-slate-100">
-                              <img
-                                src={project.image}
-                                alt={project.name}
-                                loading="lazy"
-                                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
-                              />
-                            </div>
-                          )}
-
                           <div className="p-5 sm:p-7">
                             <span className="text-xs font-semibold uppercase tracking-wider text-blue-600">
                               {project.category}

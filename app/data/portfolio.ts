@@ -1,9 +1,4 @@
-import myLifePlanningImage from "~/images/my-life-planning-platform.avif";
-import noCodeToolsImage from "~/images/no-code-tools.avif";
-import easyCryptoImage from "~/images/easy-crypto.avif";
-import eamhImage from "~/images/eamh.avif";
-
-export const profile = {
+export const profile: Profile = {
   name: "Nurzatilimani binti Muhamad Ahwan",
   nickname: "Zatil Imani",
   title: "Senior Full Stack Software Engineer ",
@@ -16,7 +11,7 @@ export const profile = {
   github: "https://github.com/yourusername",
 };
 
-export const experiences = [
+export const experiences: Array<Experiences> = [
   {
     id: "1",
     company: "JUST BI SDN BHD (EPAM SYSTEMS)",
@@ -167,7 +162,7 @@ export const experiences = [
   },
 ];
 
-export const education = [
+export const education: Array<Education> = [
   {
     qualification: "Master of Computer Science (Applied Computing)",
     institution: "Universiti Malaya (UM)",
@@ -191,7 +186,7 @@ export const education = [
   },
 ];
 
-export const industrialProjects = [
+export const industrialProjects: Array<IndustrialProjects> = [
   {
     name: "My Life Planning Platform — Clap@JC",
     company: "JUST BI SDN BHD (EPAM SYSTEMS)",
@@ -208,7 +203,6 @@ export const industrialProjects = [
       "PostgreSQL",
       "Azure",
     ],
-    image: myLifePlanningImage,
   },
   {
     name: "Datablender — JDE Peet's",
@@ -248,7 +242,6 @@ export const industrialProjects = [
       "Redis",
       "AWS",
     ],
-    image: noCodeToolsImage,
   },
   {
     name: "Cryptocurrency Trading Platform",
@@ -265,7 +258,6 @@ export const industrialProjects = [
       "REST APIs",
       "SOAP",
     ],
-    image: easyCryptoImage,
   },
   {
     name: "Zero Waste Effective Management System",
@@ -289,7 +281,6 @@ export const industrialProjects = [
     description:
       "A government web application developed for the Department of Veterinary Services to support animal feed regulatory processes.",
     technologies: ["Yii2", "PHP", "JavaScript", "HTML5", "Bootstrap", "MySQL"],
-    image: eamhImage,
   },
   {
     name: "dataPetrol",
@@ -297,7 +288,7 @@ export const industrialProjects = [
     category: "Government Application",
     description:
       "A system for managing petroleum, diesel and gas prices in Malaysia, managed by the Ministry of Domestic Trade and Cost of Living (KPDNKK).",
-    technologies: [],
+    technologies: ["Laravel", "jQuery"],
   },
   {
     name: "eLatihan",
@@ -365,7 +356,7 @@ export const industrialProjects = [
   },
 ];
 
-export const personalProjects = [
+export const personalProjects: Array<PersonalProjects> = [
   {
     name: "Transparent Behavioural Credit Scoring Framework",
     period: "Oct 2025 — Present",
@@ -471,7 +462,7 @@ export const personalProjects = [
   },
 ];
 
-export const certifications = [
+export const certifications: Array<Certifications> = [
   {
     name: "API Deployment Practitioner",
     issuer: "OpenAI",
@@ -484,7 +475,7 @@ export const certifications = [
   },
 ];
 
-export const technicalSkills = {
+export const technicalSkills: TechnicalSkills = {
   frontend: [
     "React.js",
     "Next.js",
