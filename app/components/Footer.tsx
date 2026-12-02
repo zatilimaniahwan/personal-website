@@ -57,8 +57,8 @@ export default function Footer() {
           Zatil Imani<span className="text-blue-600">.</span>
         </h3>
         <p className="mt-3 max-w-xs text-sm leading-6 text-slate-500">
-          Software engineer passionate about building thoughtful digital
-          experiences.
+          Senior Full Stack Software Engineer passionate about building
+          thoughtful digital experiences.
         </p>
       </div>
       <div>
