@@ -6,10 +6,10 @@ import eamhImage from "~/images/eamh.avif";
 export const profile = {
   name: "Nurzatilimani binti Muhamad Ahwan",
   nickname: "Zatil Imani",
-  title: "Software Engineer",
-  experience: "8+ years of experience",
+  title: "Senior Full Stack Software Engineer ",
+  experience: "7+ years of experience",
   subtitle:
-    " with 8+ years of experience designing and delivering scalable web applications across fintech and enterprise environments. Specializing in React.js, Next.js, TypeScript and frontend architecture, with experience in backend development, API integration, cloud technologies and applied AI.",
+    " with 7+ years of software development experience across fintech, product and enterprise environments. Experienced in delivering scalable web applications and backend services using React, Next.js, TypeScript, Node.js, NestJS and Python FastAPI. Proven track record of accelerating product delivery by reducing implementation time from 3–6 months to one week and improving test coverage from 50% to 80%. Skilled in API development, microservices, database integration, cloud technologies and technical leadership, translating business requirements into reliable software solutions.",
   location: "Kuala Lumpur, Malaysia",
   email: "zatilimaniahwan@gmail.com",
   linkedin: "https://www.linkedin.com/in/zatilimaniahwan",
@@ -25,14 +25,14 @@ export const experiences = [
     description:
       "Delivered enterprise web applications and data platforms, contributing to frontend architecture, backend development, API integration and application quality.",
     highlights: [
-      "Delivered an enterprise life-planning application using React, TypeScript, Redux Toolkit, Ant Design and Chart.js, integrated with .NET services and PostgreSQL.",
-      "Implemented Microsoft Entra ID authentication and multilingual support for English, Traditional Chinese and Simplified Chinese.",
-      "Improved Jest test coverage from 50% to 80% and SonarQube quality rating from D to A.",
-      "Optimized frontend performance, reducing Largest Contentful Paint (LCP) from 2.06s to 1.6s.",
-      "Improved accessibility through NVDA audits, raising WCAG conformance from Level A to AA.",
-      "Led frontend technical decisions for the Datablender platform using React, TypeScript, Redux, TanStack Query and React Router.",
-      "Developed Python FastAPI services and integrated DuckDB-WASM with Web Workers for non-blocking data processing.",
-      "Led client demonstrations and communicated technical decisions to stakeholders.",
+      "Delivered enterprise web application features using React, TypeScript and Redux Toolkit, integrating .NET services and PostgreSQL to support end-to-end business workflows.",
+      "Strengthened application quality by increasing Jest test coverage from 50% to 80% and improving the SonarQube quality rating from D to A, reducing quality risks and improving maintainability.",
+      "Optimized frontend performance using Google Lighthouse, reducing Largest Contentful Paint (LCP) from 2.06s to 1.6s, while improving accessibility from WCAG Level A to AA through NVDA audits.",
+      "Led frontend technical decisions and developed full-stack application features using React, TypeScript, Redux, TanStack Query and React Router, alongside Python FastAPI backend services and RESTful APIs documented through Swagger UI and OpenAPI.",
+      "Implemented Microsoft Entra ID and JWT authentication across frontend and backend services, integrating PostgreSQL and Azure Delta Lake to support secure access and centralized data management.",
+      "Integrated DuckDB-WASM with Web Workers to enable non-blocking, in-browser data processing, improving application responsiveness when handling large datasets.",
+      "Configured Docker-based application builds, monitored frontend and API performance using Azure Monitor, and developed automated tests using Jest and Pytest, achieving 70% test coverage.",
+      "Led client demonstrations, presented technical implementations and communicated architectural decisions to stakeholders.",
     ],
     technologies: [
       "React",
@@ -57,14 +57,14 @@ export const experiences = [
     description:
       "Built and enhanced a no-code platform that enabled businesses to create and launch digital experiences through configurable UI components and workflow automation.",
     highlights: [
-      "Built a no-code platform using Next.js, TypeScript and Redux, reducing digital experience setup time from 3–6 months to as little as one week.",
+      "Engineered a no-code digital experience platform using Next.js, TypeScript and Redux, reducing digital experience implementation time from 3–6 months to as little as one week, accelerating product delivery.",
+      "Developed backend services and RESTful APIs using Node.js/Express.js and Python FastAPI, enabling platform capabilities, business workflows and third-party integrations.",
+      "Contributed to migrating backend services from Python/MySQL to Node.js/Express.js and MongoDB, implementing database schema migrations with Alembic and Prisma to support the platform's evolving backend architecture.",
+      "Integrated Stripe and Razer payment gateways using webhooks and implemented Redis Pub/Sub for real-time updates, enabling payment workflows and responsive application updates.",
       "Developed reusable UI components and configurable interfaces using Storybook, Ant Design and styled-components.",
       "Implemented YAML-based UI configurations, converting UI definitions into JSON for backend integration.",
       "Built interactive workflow editors using React Flow for visual process creation and management.",
-      "Developed RESTful APIs and backend services using Python FastAPI and Node.js/Express.js.",
-      "Integrated Stripe and Razer payment gateways using webhooks and implemented Redis Pub/Sub for real-time updates.",
-      "Contributed to backend migration from Python/MySQL to Node.js/Express.js and MongoDB.",
-      "Mentored junior engineers, led technical hackathons and knowledge-sharing workshops.",
+      "Mentored junior engineers, led technical hackathons and facilitated knowledge-sharing workshops.",
     ],
     technologies: [
       "Next.js",
@@ -92,12 +92,10 @@ export const experiences = [
     description:
       "Developed customer-facing features and backend integrations for a multilingual cryptocurrency trading platform.",
     highlights: [
-      "Developed cryptocurrency trading features using Vue.js, JavaScript, Bulma CSS, PHP and REST APIs.",
+      "Developed customer-facing features for a multilingual cryptocurrency trading platform using Vue.js, JavaScript, PHP and RESTful APIs, supporting localized trading experiences and customer transactions.",
       "Integrated KYC, authentication and payment gateways to support secure transactions and customer verification.",
-      "Developed a NestJS microservice for over-the-counter (OTC) cryptocurrency purchases.",
-      "Implemented real-time case locking using Firebase to prevent multiple compliance officers from reviewing the same case simultaneously.",
-      "Automated bulk AMLA report submissions using PHP, SOAP web services and scheduled cron jobs.",
-      "Improved user experience through responsive UI development, localisation and frontend performance optimisation.",
+      "Developed a NestJS microservice for over-the-counter (OTC) cryptocurrency purchases and implemented Firebase-based real-time case locking, preventing multiple compliance officers from reviewing the same case simultaneously.",
+      "Automated bulk AMLA report submissions using PHP, SOAP web services and scheduled cron jobs, reducing manual effort in transaction reporting workflows.",
     ],
     technologies: [
       "Vue.js",
@@ -119,9 +117,8 @@ export const experiences = [
     description:
       "Contributed to an IoT research environment involving smart waste management and computer vision.",
     highlights: [
-      "Developed a Zero Waste Effective Management System using Laravel, Firebase and Google Maps API.",
-      "Implemented a Python-based YOLO computer vision model to automate waste classification.",
-      "Delivered hands-on Ionic and Laravel technical workshops to mentor students in mobile and web development.",
+      "Developed a location-based waste management system using Laravel, Firebase and Google Maps API, improving waste collection management through location-based tracking.",
+      "Implemented a Python-based YOLO computer vision model to automate waste classification within an IoT research environment, supporting intelligent waste management.",
     ],
     technologies: [
       "Laravel",
@@ -141,10 +138,8 @@ export const experiences = [
     description:
       "Developed government and enterprise web applications and supported technical delivery and user adoption.",
     highlights: [
-      "Developed Sistem Akta Makanan Haiwan (eAMH) for the Department of Veterinary Services using Yii2, JavaScript, HTML5, Bootstrap and MySQL.",
-      "Collaborated with project managers and business stakeholders to translate business processes into technical solutions.",
-      "Delivered technology transfer and user onboarding sessions.",
-      "Mentored interns through code reviews, debugging and hands-on guidance.",
+      "Developed government and enterprise web applications, including the Department of Veterinary Services' eAMH system using Yii2, JavaScript, Bootstrap and MySQL, digitizing business processes.",
+      "Translated stakeholder requirements into technical solutions and delivered user onboarding and knowledge-transfer sessions, supporting system adoption and maintainability.",
     ],
     technologies: ["Yii2", "JavaScript", "HTML5", "Bootstrap", "MySQL", "PHP"],
   },
@@ -156,10 +151,9 @@ export const experiences = [
     description:
       "Contributed to government and corporate web development projects, gaining hands-on experience in application development, website maintenance and technical support.",
     highlights: [
-      "Developed eKalendar, an event booking and management system for the Ministry of Domestic Trade and Cost of Living (KPDN) using PHP and Bootstrap to support event scheduling and administration.",
-      "Built a proof-of-concept web application for PTPK using ASP.NET to demonstrate system capabilities and user interface concepts.",
-      "Developed and maintained the company's corporate website using WordPress, gaining practical experience in web development, requirements gathering and production support.",
-      "Enhanced the KESAS corporate website using Joomla to improve website performance, usability and content management.",
+      "Developed eKalendar, an event booking and management system for the Ministry of Domestic Trade and Cost of Living (KPDN) using PHP and Bootstrap, supporting event scheduling and administrative workflows.",
+      "Built an ASP.NET proof-of-concept application for PTPK to demonstrate system functionality and validate user interface concepts against business requirements.",
+      "Developed and maintained corporate websites using WordPress and Joomla, enhancing website usability, content management and ongoing production support for business stakeholders.",
     ],
     technologies: [
       "PHP",
