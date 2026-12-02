@@ -115,7 +115,7 @@ export default function Footer() {
       <button
         type="button"
         onClick={handleBackToTop}
-        className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-blue-600"
+        className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 transition hover:text-blue-600 cursor-pointer"
       >
         Back to top
         <ArrowUp size={15} />
