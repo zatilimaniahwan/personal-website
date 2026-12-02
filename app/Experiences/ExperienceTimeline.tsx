@@ -1,9 +1,35 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { experiences } from "~/data/portfolio";
 
 export default function ExperienceTimeline() {
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
+  const reduceMotion = useReducedMotion();
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.6,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
+    },
+  };
 
   const toggleExperience = (company: string) => {
     setExpandedItems((current) =>
@@ -14,18 +40,33 @@ export default function ExperienceTimeline() {
   };
 
   return (
-    <div className="relative ml-2 border-l border-slate-200">
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{
+        once: false,
+        amount: 0.1,
+      }}
+      className="relative ml-2 border-l border-slate-200"
+    >
       {experiences.map((item) => {
         const isExpanded = expandedItems.includes(item.id);
 
         return (
-          <article key={item.company} className="relative pl-8 last:pb-0">
+          <motion.article
+            key={item.company}
+            variants={itemVariants}
+            className="relative pl-8 last:pb-0"
+          >
             <span className="absolute -left-1.75 top-1 h-3.5 w-3.5 rounded-full border-[3px] border-blue-600 bg-white" />
+
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div>
                 <h3 className="text-xl font-bold text-slate-900">
                   {item.company}
                 </h3>
+
                 <p className="mt-1 font-medium text-blue-600">{item.role}</p>
               </div>
 
@@ -97,9 +138,9 @@ export default function ExperienceTimeline() {
                 )}
               </div>
             )}
-          </article>
+          </motion.article>
         );
       })}
-    </div>
+    </motion.div>
   );
 }

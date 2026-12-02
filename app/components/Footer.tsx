@@ -4,7 +4,28 @@ import { NavButton } from "~/components/Navbutton";
 
 export default function Footer() {
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const replayAnimation = () => {
+      window.dispatchEvent(new Event("replay-about-animation"));
+    };
+
+    if (window.scrollY <= 0) {
+      replayAnimation();
+      return;
+    }
+
+    const handleScroll = () => {
+      if (window.scrollY <= 0) {
+        window.removeEventListener("scroll", handleScroll);
+        replayAnimation();
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
   const footerCTABtn = (
     <div className="mb-16">

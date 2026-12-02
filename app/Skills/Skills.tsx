@@ -9,8 +9,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { motion, useReducedMotion } from "motion/react";
 import { technicalSkills } from "~/data/portfolio";
-import { Fragment } from "react";
 
 type SkillCategory = keyof typeof technicalSkills;
 
@@ -65,15 +65,51 @@ const skillCategories: {
 ];
 
 export function Skills() {
+  const reduceMotion = useReducedMotion();
+
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.15,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.6,
+        ease: [0.22, 1, 0.36, 1] as const,
+      },
+    },
+  };
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{
+        once: false,
+        amount: 0.15,
+      }}
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+    >
       {skillCategories.map((category) => {
         const Icon = category.icon;
         const skills = technicalSkills[category.key];
 
         return (
-          <article
+          <motion.article
             key={category.key}
+            variants={cardVariants}
             className="rounded-2xl border border-slate-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-slate-200/40"
           >
             <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -98,9 +134,9 @@ export function Skills() {
                 </span>
               ))}
             </div>
-          </article>
+          </motion.article>
         );
       })}
-    </div>
+    </motion.div>
   );
 }

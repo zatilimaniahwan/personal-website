@@ -387,7 +387,7 @@ export const personalProjects = [
       "LLMs",
       "RAG",
       "LangChain",
-      "Pinecone",
+      "Pgvector",
       "Vector Search",
     ],
   },

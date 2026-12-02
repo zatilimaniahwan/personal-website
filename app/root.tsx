@@ -12,7 +12,6 @@ import "./app.css";
 import { Navbar } from "~/components/Navbar";
 import Footer from "~/components/Footer";
 import type { ReactNode } from "react";
-import { PageLoader } from "~/components/PageLoader";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -36,12 +35,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return (
-    <>
-      <PageLoader />
-      <Outlet />
-    </>
-  );
+  return <Outlet />;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
