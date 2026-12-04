@@ -1,7 +1,7 @@
 export const profile: Profile = {
   name: "Nurzatilimani binti Muhamad Ahwan",
   nickname: "Zatil Imani",
-  title: "Senior Full Stack Software Engineer ",
+  title: "Software Engineer ",
   experience: "7+ years of experience",
   subtitle:
     " with 7+ years of software development experience across fintech, product and enterprise environments. Experienced in delivering scalable web applications and backend services using React, Next.js, TypeScript, Node.js, NestJS and Python FastAPI. Proven track record of accelerating product delivery by reducing implementation time from 3–6 months to one week and improving test coverage from 50% to 80%. Skilled in API development, microservices, database integration, cloud technologies and technical leadership, translating business requirements into reliable software solutions.",
